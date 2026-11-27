@@ -1,0 +1,8 @@
+[gd_scene format=3 uid="uid://cfngyxydnke8m"]
+
+[ext_resource type="PackedScene" uid="uid://bgwrouxxt1rka" path="res://scenes/Player.tscn" id="1_pmgw1"]
+
+[node name="MainTest" type="Node3D" unique_id=692126670]
+
+[node name="Player" parent="." unique_id=1502275201 instance=ExtResource("1_pmgw1")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1.0117394, 0)
