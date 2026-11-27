@@ -5,4 +5,10 @@
 [node name="MainTest" type="Node3D" unique_id=692126670]
 
 [node name="Player" parent="." unique_id=1502275201 instance=ExtResource("1_pmgw1")]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1.0117394, 0)
+transform = Transform3D(-4.371139e-08, 0, -1, 0, 1, 0, 1, 0, -4.371139e-08, -3.496911e-07, 6.0117393, 8)
+
+[node name="SpotLight3D" type="SpotLight3D" parent="." unique_id=1171593402]
+transform = Transform3D(1, 0, 0, 0, 0.8660254, 0.5, 0, -0.5, 0.8660254, 0, 14, 22)
+light_energy = 20.82
+spot_range = 51.0
+spot_angle = 33.097412

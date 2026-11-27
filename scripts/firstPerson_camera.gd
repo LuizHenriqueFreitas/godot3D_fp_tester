@@ -1,12 +1,23 @@
-extends Node3D
+extends Camera3D
 
-var sensitivity = 0.2
+@export var mouse_sensitivity: float = 0.15
 
-func _input(event: InputEvent) -> void:
+var pitch: float = 0.0
+
+@onready var player: CharacterBody3D = get_parent().get_parent()
+
+
+func _ready() -> void:
+	Input.mouse_mode = Input.MOUSE_MODE_CAPTURED
+
+
+func _unhandled_input(event: InputEvent) -> void:
 	if event is InputEventMouseMotion:
-		# deg_to_rad() transforma os graus em radianos 
-		get_parent().rotate_y(deg_to_rad(-event.relative.x * sensitivity))
-		rotate_x(deg_to_rad(-event.relative.y * sensitivity))
-		
-		# limitando a visão vertical do player para que ele não de 360º, trabalhando em 180, 90º pra baixo e 90º pra cima
-		rotation.x = clamp(rotation.x, deg_to_rad(-90), deg_to_rad(90))
+		# Horizontal rotation: Player
+		player.rotate_y(deg_to_rad(-event.relative.x * mouse_sensitivity))
+
+		# Vertical rotation: Camera
+		pitch -= event.relative.y * mouse_sensitivity
+		pitch = clampf(pitch, -89.0, 89.0)
+
+		rotation_degrees.x = pitch
